@@ -1,11 +1,12 @@
 # Search inside documents (PDF, epub, docx, ...) with ripgrep-all and fzf,
 # then open the selected file. Usage: rgaf [query] (searches the current dir)
 local rga_files="rga --files-with-matches --smart-case"
+local initial_cmd="${1:+$rga_files ${(q)1}}"
 local file
 file="$(
-	FZF_DEFAULT_COMMAND="$rga_files ${(q)1}" \
-		fzf --disabled --query "$1" \
-			--bind "change:reload:$rga_files {q} || true" \
+	FZF_DEFAULT_COMMAND="${initial_cmd:-:}" \
+		fzf --disabled --query "${1:-}" \
+			--bind "change:reload:[ -n {q} ] && $rga_files {q} || true" \
 			--preview "rga --pretty --smart-case --context 3 {q} {}" \
 			--preview-window '70%:wrap'
-)" && open "$file"
+)" && open -- "$file"

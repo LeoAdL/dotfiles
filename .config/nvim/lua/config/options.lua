@@ -6,6 +6,7 @@ vim.g.maplocalleader = " "
 vim.g.markdown_recommended_style = 0 -- Fix markdown indentation settings
 opt.autowrite = true -- Enable auto write
 opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard safely
+opt.spell = false
 
 -- UI & Display
 opt.number = true

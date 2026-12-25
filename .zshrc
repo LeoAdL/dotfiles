@@ -74,8 +74,12 @@ export ZFUNCDIR=${ZDOTDIR:-$HOME/.config/zsh}/functions
 # Set the root name of the plugins files (.txt and .zsh) antidote will use.
 zsh_plugins=${ZDOTDIR:-~}/.zsh_plugins
 
-# Lazy-load antidote from its functions directory.
-fpath=($HOME/.antidote/functions   $fpath)
+# Lazy-load antidote from Homebrew or a manual ~/.antidote clone.
+if [[ -d /opt/homebrew/opt/antidote/share/antidote/functions ]]; then
+    fpath=(/opt/homebrew/opt/antidote/share/antidote/functions $fpath)
+elif [[ -d $HOME/.antidote/functions ]]; then
+    fpath=($HOME/.antidote/functions $fpath)
+fi
 autoload -Uz antidote
 
 # Generate a new static file whenever .zsh_plugins.txt is updated.
@@ -91,10 +95,12 @@ ZSH_COMPDUMP=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-$ZSH_VERSION
 # defined after autosuggestions loads just aren't wrapped
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
+# Load fzf bindings after zsh-vi-mode initializes so zvm doesn't clobber Ctrl-R/Ctrl-T/Alt-C
+zvm_after_init_commands+=('source <(fzf --zsh)')
+
 # Source your static plugins file.
 source ${zsh_plugins}.zsh
 
-zsh-defer -c "source <(fzf --zsh)"
-zsh-defer . ~/.venv/bin/activate
+[[ -r ~/.venv/bin/activate ]] && zsh-defer . ~/.venv/bin/activate
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

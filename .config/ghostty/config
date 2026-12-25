@@ -4,8 +4,22 @@
 font-family = "Iosevka Term"
 font-size = 18
 
-# Ghostty uses standard lowercase-hyphenated names for themes
 theme = Catppuccin Mocha
+
+macos-titlebar-style = hidden
+window-padding-x = 4
+window-padding-y = 4
+window-padding-balance = true
+resize-overlay = never
+mouse-hide-while-typing = true
+
+# ==========================================
+# macOS & Shell Integration
+# ==========================================
+macos-option-as-alt = left
+shell-integration-features = ssh-terminfo,ssh-env
+confirm-close-surface = false
+auto-update = off
 
 # ==========================================
 # Core Keybindings
@@ -16,9 +30,22 @@ keybind = super+r=reload_config
 # ==========================================
 # Tmux-like Multiplexing (Leader: Ctrl+B — Ctrl+A is the tmux prefix)
 # ==========================================
+# Send literal Ctrl+B through to the terminal
+keybind = ctrl+b>ctrl+b=text:\x02
+
 # Tab Management
+keybind = ctrl+b>c=new_tab
 keybind = ctrl+b>n=next_tab
 keybind = ctrl+b>p=previous_tab
+keybind = ctrl+b>1=goto_tab:1
+keybind = ctrl+b>2=goto_tab:2
+keybind = ctrl+b>3=goto_tab:3
+keybind = ctrl+b>4=goto_tab:4
+keybind = ctrl+b>5=goto_tab:5
+keybind = ctrl+b>6=goto_tab:6
+keybind = ctrl+b>7=goto_tab:7
+keybind = ctrl+b>8=goto_tab:8
+keybind = ctrl+b>9=goto_tab:9
 
 # Window Splits (S for horizontal, V for vertical)
 keybind = ctrl+b>s=new_split:down

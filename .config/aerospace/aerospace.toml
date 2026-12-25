@@ -66,7 +66,10 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
     alt-shift-9 = 'move-node-to-workspace 9'
 
     alt-tab = 'workspace-back-and-forth'
-    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    alt-shift-tab = [
+        'move-workspace-to-monitor --wrap-around next',
+        'exec-and-forget sketchybar --trigger aerospace_monitor_change'
+    ]
 
     alt-shift-b = 'mode service'
 

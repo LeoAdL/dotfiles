@@ -10,10 +10,11 @@ return {
                 yaml = { "yamllint" },
                 markdown = { "markdownlint-cli2" },
             }
-            -- Run from the directory holding selene.toml (it isn't searched upward),
+            -- Run selene from the directory holding selene.toml (it isn't searched upward),
             -- otherwise selene flags every `vim` global when nvim starts elsewhere
             local function try_lint()
-                lint.try_lint(nil, { cwd = vim.fs.root(0, "selene.toml") })
+                local opts = vim.bo.filetype == "lua" and { cwd = vim.fs.root(0, "selene.toml") } or nil
+                lint.try_lint(nil, opts)
             end
             vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
                 group = vim.api.nvim_create_augroup("Linting", { clear = true }),

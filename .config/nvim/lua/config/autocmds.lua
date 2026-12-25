@@ -107,9 +107,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("<space>wl", function()
             print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
         end, "List workspace folders")
-
-        map("<space>fF", function()
-            require("conform").format({ async = true, lsp_format = "fallback" })
-        end, "Format buffer")
     end,
 })

@@ -26,8 +26,12 @@
 	cmd = "nvim -d \"$LOCAL\" \"$REMOTE\" \"$MERGED\" -c 'wincmd w' -c 'wincmd J'"
 [fetch]
 	prune = true
+[pull]
+	ff = only
 [push]
 	autoSetupRemote = true
+[rerere]
+	enabled = true
 [diff "org"]
 	xfuncname = "^(\\*+ +.*)$"
 [delta]

@@ -1,0 +1,12 @@
+# macOS Finder metadata
+^\.DS_Store$
+
+# VCS & Stow metadata (Stow ignores its built-in defaults when this file exists)
+^\.git$
+^\.gitignore$
+^\.gitmodules$
+^\.stow-local-ignore$
+
+# Editor temp / backup files
+~$
+^#.*#$

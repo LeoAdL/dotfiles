@@ -4,6 +4,7 @@
 (use-package exec-path-from-shell
   :if (and (or (display-graphic-p) (daemonp))
            (eq system-type 'darwin)) ; macOS only
+  :ensure (:wait t)
   :demand t
   :functions exec-path-from-shell-initialize
   :config
@@ -287,7 +288,7 @@
             ("wm" "Meeting"    entry (file+olp+datetree "~/org/work.org") "* Meeting about %?\nSCHEDULED:%t\nDEADLINE: %^T\n\n%i"    :clock-in t)
             ("m" "Email Workflow")
             ("mw" "Write" entry (file+olp "~/org/mail.org" "New")
-             "* TODO Email %?\nSCHEDULED:%t\nDEADLINE: %^T\n\n%i" :immediate-finish t)
+             "* TODO Email %?\nSCHEDULED:%t\nDEADLINE: %^T\n\n%i")
             ("mf" "Follow Up" entry (file+olp "~/org/mail.org" "Follow Up")
              "* TODO Follow up with %:fromname on %a\nSCHEDULED: %t\nDEADLINE: %(org-insert-time-stamp (org-read-date nil t \"+2d\"))\n\n%i" :immediate-finish t)
             ("mr" "Read Later" entry (file+olp "~/org/mail.org" "Read Later")
@@ -640,13 +641,9 @@
   (define-key evil-normal-state-map "zr" 'kirigami-open-folds)
   (define-key evil-normal-state-map "zm" 'kirigami-close-folds))
 
+;; Undo limits are already raised in minimal-emacs.d's init.el
 (use-package undo-fu
-  :ensure t
-  :config
-  ;; Increase undo history limits to reduce likelihood of data loss
-  (setopt undo-limit 256000           ; 256kb (default is 160kb)
-          undo-strong-limit 2000000   ; 2mb   (default is 240kb)
-          undo-outer-limit 36000000))  ; 36mb  (default is 24mb)
+  :ensure t)
 
 (use-package undo-fu-session
   :ensure t
@@ -707,7 +704,7 @@
     "Toggle comment for the region between BEG and END."
     (interactive "<r>")
     (comment-or-uncomment-region beg end))
-  (evil-define-key 'normal 'global (kbd "gc") 'my-evil-comment-or-uncomment))
+  (evil-define-key '(normal visual) 'global (kbd "gc") 'my-evil-comment-or-uncomment))
 
 (use-package corfu
   :ensure t
@@ -771,10 +768,8 @@
 (use-package nerd-icons-corfu
   :ensure t
   :after corfu
-  :init
-  ;; Optionally:
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter)
-  )
+  :config
+  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 ;; Hide warnings and display only errors
 (setopt warning-minimum-level :error)
@@ -1167,7 +1162,7 @@
     (setopt mail-user-agent 'mu4e-user-agent
             message-mail-user-agent 'mu4e-user-agent)
     (setopt sendmail-program (executable-find "msmtp")
-            send-mail-function #'smtpmail-send-it
+            send-mail-function #'sendmail-send-it
             message-sendmail-f-is-evil t
             message-sendmail-extra-arguments '("--read-envelope-from")
             message-send-mail-function #'message-send-mail-with-sendmail
@@ -1344,6 +1339,7 @@
 ;; that automatically removes trailing whitespace and blank lines at the end of
 ;; the buffer when saving.
 (use-package stripspace
+  :ensure t
   :commands stripspace-local-mode
 
   ;; Enable for prog-mode-hook, text-mode-hook, conf-mode-hook
@@ -1639,13 +1635,14 @@
                 citar-indicator-links-icons)))
 
 (use-package citar-embark
-  :after citar embark
+  :ensure t
+  :after (citar embark)
   :no-require
   :config (citar-embark-mode))
 
 (use-package oc-csl-activate
   :ensure (oc-csl-activate :type git :host github :repo "andras-simonyi/org-cite-csl-activate")
-  :after citar org
+  :after (citar org)
   :init
   (setopt org-cite-activate-processor 'csl-activate)
   :config
@@ -1697,7 +1694,6 @@
   (dape-breakpoint-load)
   (add-hook 'kill-emacs-hook #'dape-breakpoint-save)
   (dape-breakpoint-global-mode +1)
-  (add-hook 'dape-start-hook #'dape-breakpoint-load 0)
   (add-hook 'dape-stopped-hook #'dape-breakpoint-save 'append)
 
 
@@ -1753,7 +1749,7 @@
 (setopt auto-save-timeout 10)
 
 (setopt imagemagick-render-type 1)
-(setopt browse-url-chrome-program "brave")
+(setopt browse-url-chrome-program "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser")
 (setopt display-line-numbers-type 'relative)
 (setq-default tab-width 4)
 (setopt dired-vc-rename-file t)

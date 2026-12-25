@@ -12,7 +12,6 @@ return {
                 "beautysh",
                 "gitlint",
                 "markdownlint-cli2",
-                "marksman",
                 "selene",
                 "shfmt",
                 "stylua",
@@ -65,10 +64,8 @@ return {
                 },
                 marksman = {},
                 harper_ls = {},
-                -- ruff sorts imports (on save, via conform) and basedpyright owns hover
-                basedpyright = {
-                    settings = { basedpyright = { disableOrganizeImports = true } },
-                },
+                -- ruff sorts imports (on save, via conform) and ty owns hover
+                ty = {},
                 ruff = {
                     on_attach = function(client)
                         client.server_capabilities.hoverProvider = false

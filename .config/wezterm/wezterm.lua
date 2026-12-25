@@ -1,7 +1,5 @@
 local wezterm = require("wezterm")
-local gpus = wezterm.gui.enumerate_gpus()
 
--- Safety: Only use the GPU adapter if one is actually found
 return {
     -- Fonts
     font = wezterm.font_with_fallback({ "Iosevka Term" }),
@@ -28,8 +26,8 @@ return {
     -- Keys
     leader = { key = "b", mods = "CTRL" },
     keys = {
-        -- Send "Ctrl+A" to the terminal when pressing Leader + Ctrl + a
-        { key = "a", mods = "LEADER|CTRL",  action = wezterm.action.SendString("\x01") },
+        -- Send literal "Ctrl+B" to the terminal when pressing Leader + Ctrl + b
+        { key = "b", mods = "LEADER|CTRL",  action = wezterm.action.SendString("\x02") },
 
         -- Pane Management
         { key = "s", mods = "LEADER",       action = wezterm.action.SplitVertical { domain = "CurrentPaneDomain" } },
