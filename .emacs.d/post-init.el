@@ -1076,9 +1076,9 @@
              eglot-rename
              eglot-format-buffer)
   :config
-  ;; Add basedpyright to the list of recognized python servers
+  ;; rass multiplexes ty (types, hover, completion) and ruff (linting)
   (add-to-list 'eglot-server-programs
-               '( (python-mode python-ts-mode) . ("rass" "basedruff" )))
+               '((python-mode python-ts-mode) . ("rass" "tyruff")))
   ;; eglot only maps the old markdown-mode to marksman
   (add-to-list 'eglot-server-programs '(markdown-ts-mode . ("marksman" "server")))
   )

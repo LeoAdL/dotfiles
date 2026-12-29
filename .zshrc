@@ -104,3 +104,14 @@ source ${zsh_plugins}.zsh
 [[ -r ~/.venv/bin/activate ]] && zsh-defer . ~/.venv/bin/activate
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+export DOCLING_MCP_CONVERSION_MODE=local
+
+# API keys for the travel-hacker plugin live in pass; only claude gets them
+claude() {
+    local key
+    for key in IGNAV_API_KEY SERPAPI_API_KEY RAPIDAPI_KEY LITEAPI_API_KEY; do
+        local -x "$key=$(pass show $key 2>/dev/null)"
+    done
+    command claude "$@"
+}
