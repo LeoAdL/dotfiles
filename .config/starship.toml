@@ -1,0 +1,55 @@
+# Context line, then the symbol. Everything is in `format` (no right_format) so
+# each prompt costs one starship process; .zshrc unsets RPROMPT to match.
+add_newline = false
+format = """
+$username$hostname$directory$git_branch$git_state$git_status$fill$cmd_duration$jobs$python$time
+$character"""
+
+[fill]
+symbol = " "
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+[directory]
+style = "bold blue"
+truncation_length = 8
+truncate_to_repo = false
+
+[git_branch]
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "green"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "yellow"
+conflicted = "~$count "
+stashed = "*$count "
+staged = "+$count "
+modified = "!$count "
+renamed = "»$count "
+deleted = "✘$count "
+untracked = "?$count "
+ahead = "⇡$count"
+behind = "⇣$count"
+diverged = "⇣$behind_count⇡$ahead_count"
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style) "
+
+# Active virtualenv only; a generic name shows its parent directory instead
+[python]
+format = "([$virtualenv]($style) )"
+style = "cyan"
+generic_venv_names = [".venv", "venv"]
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "bright-black"

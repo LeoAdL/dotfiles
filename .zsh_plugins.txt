@@ -1,21 +1,19 @@
-jeffreytse/zsh-vi-mode kind:defer
-
-romkatv/zsh-bench kind:path
-
-zsh-users/zsh-completions kind:fpath path:src
-
-mattmc3/zephyr path:plugins/color kind:defer
-mattmc3/zephyr path:plugins/completion
-mattmc3/zephyr path:plugins/directory kind:defer
 mattmc3/zephyr path:plugins/environment
-mattmc3/zephyr path:plugins/history
-mattmc3/zephyr path:plugins/homebrew kind:defer
-mattmc3/zephyr path:plugins/macos kind:defer
-mattmc3/zephyr path:plugins/utility kind:defer
-mattmc3/zephyr path:plugins/zfunctions kind:defer
+jeffreytse/zsh-vi-mode
 
-romkatv/powerlevel10k
-
+# Everything that adds completions, then compinit, then fzf-tab
+zsh-users/zsh-completions kind:fpath path:src
+mattmc3/zephyr path:plugins/homebrew
+mattmc3/zephyr path:plugins/macos
+mattmc3/zephyr path:plugins/zfunctions
+mattmc3/zephyr path:plugins/completion
 Aloxaf/fzf-tab kind:defer
+
+mattmc3/zephyr path:plugins/history
+mattmc3/zephyr path:plugins/directory
+mattmc3/zephyr path:plugins/color
+mattmc3/zephyr path:plugins/utility
+
+# Deferred until the prompt is up, in this order. Not zsh-vi-mode: that slows every command
 zsh-users/zsh-autosuggestions kind:defer
 zdharma-continuum/fast-syntax-highlighting kind:defer
