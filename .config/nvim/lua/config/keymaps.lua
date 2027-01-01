@@ -31,7 +31,13 @@ vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagn
 local diagnostic_goto = function(next, severity)
     severity = severity and vim.diagnostic.severity[severity] or nil
     return function()
-        vim.diagnostic.jump({ count = next and 1 or -1, float = true, severity = severity })
+        vim.diagnostic.jump({
+            count = next and 1 or -1,
+            severity = severity,
+            on_jump = function(_, bufnr)
+                vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+            end,
+        })
     end
 end
 

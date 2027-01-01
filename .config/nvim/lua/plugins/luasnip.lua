@@ -8,7 +8,10 @@ return {
             require("luasnip.loaders.from_vscode").lazy_load({ paths = { vim.fn.stdpath("config") .. "/lua/snippets" } })
         end,
         opts = {
-            history = true,
+            keep_roots = true,
+            link_roots = true,
+            link_children = true,
+            exit_roots = false,
             delete_check_events = "TextChanged",
         },
     },

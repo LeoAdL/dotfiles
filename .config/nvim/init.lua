@@ -25,7 +25,6 @@ require("lazy").setup({
                 -- "netrwPlugin",
                 "tarPlugin",
                 "tutor",
-                "zipPlugin",
             },
         },
     },
